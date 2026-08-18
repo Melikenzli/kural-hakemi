@@ -4,99 +4,220 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kural Hakemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4ede0; --card: #fffdf8; --border: #d9c9a8;
-      --accent: #b5341f; --accent-dark: #8a2818; --text: #2e2a24; --muted: #7a7266;
-      --gecerli: #2e7d32; --gecersiz: #c62828; --belirsiz: #ef6c00;
+      --red: #e63329; --red-dark: #c0241b;
+      --blue: #3a2fd6; --blue-dark: #2a1fb0;
+      --orange: #f5943f;
+      --bg: #fff4e2; --bg2: #ffe8c9;
+      --ink: #201a17; --card: #ffffff; --border: #ecd9bb; --muted: #9a8a74;
+      --gecerli: #2e9e4f; --gecersiz: #e63329; --belirsiz: #f5943f;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); display: flex; justify-content: center; padding: 32px 16px; }
-    .wrap { width: 100%; max-width: 720px; }
-    header { text-align: center; margin-bottom: 24px; }
-    header h1 { font-size: 1.8rem; color: var(--accent-dark); margin: 0 0 4px; letter-spacing: -0.5px; }
-    header p { color: var(--muted); margin: 0; font-size: 0.95rem; }
-    .ask-box { background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
-    .game-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .game-row label { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
-    select { border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
-      font-size: 1rem; font-family: inherit; background: #fff; cursor: pointer; flex: 1; }
-    select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
-    textarea { width: 100%; border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; font-size: 1rem; font-family: inherit; resize: vertical; min-height: 80px; background: #fff; }
-    textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
-    .row { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
-    button { background: var(--accent); color: #fff; border: none; border-radius: 10px;
-      padding: 12px 22px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background .15s; }
-    button:hover { background: var(--accent-dark); }
-    button:disabled { opacity: .6; cursor: not-allowed; }
-    .examples { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
-    .examples span { display: inline-block; background: #efe6d4; border-radius: 6px;
-      padding: 4px 9px; margin: 3px 3px 0 0; cursor: pointer; color: var(--text); }
-    .examples span:hover { background: #e3d6bd; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      margin-top: 22px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.05); display: none; }
-    .card.show { display: block; }
-    .verdict { padding: 18px 20px; display: flex; align-items: center; gap: 14px; color: #fff; }
-    .verdict.Geçerli { background: var(--gecerli); }
-    .verdict.Geçersiz { background: var(--gecersiz); }
-    .verdict.Belirsiz { background: var(--belirsiz); }
-    .verdict .icon { font-size: 1.8rem; }
-    .verdict .label { font-size: 1.35rem; font-weight: 700; }
-    .verdict .conf { margin-left: auto; font-size: 0.8rem; opacity: .9;
-      background: rgba(255,255,255,.2); padding: 4px 10px; border-radius: 20px; }
-    .body { padding: 18px 20px; }
-    .body h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: .5px;
-      color: var(--muted); margin: 0 0 6px; }
-    .aciklama { font-size: 1rem; line-height: 1.55; margin: 0 0 18px; }
-    .dayanak-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-    .chip { background: #efe6d4; border: 1px solid var(--border); border-radius: 20px;
-      padding: 5px 12px; font-size: 0.85rem; font-weight: 500; }
+    html, body { margin: 0; }
+    body {
+      font-family: 'Nunito', sans-serif; color: var(--ink);
+      min-height: 100vh; overflow-x: hidden; position: relative;
+      background: var(--bg);
+    }
+    /* ---------- Canlı animasyonlu arka plan ---------- */
+    .bg-blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .35; }
+    .blob.b1 { width: 420px; height: 420px; background: var(--red);
+      top: -80px; left: -60px; animation: float1 14s ease-in-out infinite; }
+    .blob.b2 { width: 480px; height: 480px; background: var(--blue);
+      bottom: -120px; right: -80px; animation: float2 18s ease-in-out infinite; }
+    .blob.b3 { width: 360px; height: 360px; background: var(--orange);
+      top: 40%; left: 55%; animation: float3 16s ease-in-out infinite; }
+    @keyframes float1 { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(60px,40px) scale(1.15);} }
+    @keyframes float2 { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-70px,-50px) scale(1.1);} }
+    @keyframes float3 { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-50px,60px) scale(1.2);} }
+
+    /* ---------- Logo (SVG fırça) ---------- */
+    .hero { text-align: center; padding: 26px 16px 4px; }
+    .logo-wrap { position: relative; display: inline-block; }
+    .logo-svg { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 560px; max-width: 96vw; height: auto; z-index: 0; pointer-events: none; }
+    .logo-text { position: relative; z-index: 2;
+      font-family: 'Bangers', cursive; font-size: clamp(2.8rem, 8vw, 4.6rem);
+      letter-spacing: 3px; color: var(--ink);
+      text-shadow: 3px 3px 0 rgba(255,255,255,.55), 0 2px 12px rgba(0,0,0,.12);
+      padding: 30px 40px; line-height: 1; }
+    .tagline { color: var(--muted); font-weight: 700; margin-top: 6px; font-size: 1rem; }
+
+    /* ---------- Kart destesi ---------- */
+    .deck-section { padding: 8px 16px 4px; }
+    .deck-hint { text-align: center; color: var(--muted); font-size: .85rem;
+      margin-bottom: 8px; font-weight: 700; }
+    .deck { position: relative; height: 360px; max-width: 260px; margin: 0 auto; touch-action: pan-y; }
+    .game-card { position: absolute; top: 0; left: 50%; width: 240px; height: 330px;
+      margin-left: -120px; border-radius: 20px; background: var(--card);
+      border: 4px solid var(--ink); box-shadow: 0 14px 30px rgba(0,0,0,.22);
+      cursor: grab; overflow: hidden; user-select: none;
+      transition: transform .35s cubic-bezier(.2,.8,.3,1), opacity .35s; }
+    .game-card:active { cursor: grabbing; }
+    .game-card .stripe { position: absolute; top: 0; left: 0; right: 0; height: 10px;
+      background: linear-gradient(90deg, var(--red), var(--orange), var(--blue)); z-index: 3; }
+    .game-card .photo { position: absolute; inset: 10px 0 62px; display: flex;
+      align-items: center; justify-content: center; overflow: hidden; }
+    .game-card .photo img { width: 100%; height: 100%; object-fit: cover;
+      -webkit-user-drag: none; user-select: none; pointer-events: none; }
+    .game-card .photo .emoji { font-size: 6rem; }
+    .game-card .name { position: absolute; bottom: 0; left: 0; right: 0; height: 58px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bangers', cursive; font-size: 2rem; letter-spacing: 2px;
+      color: var(--ink); background: var(--card); border-top: 3px solid var(--ink); z-index: 2; }
+    .game-card:hover { transform: translateY(-16px) scale(1.03) !important; }
+
+    /* ---------- Panel / soru ---------- */
+    .panel { max-width: 620px; margin: 6px auto 0; padding: 0 16px; }
+    .ask-box { background: var(--card); border: 3px solid var(--ink); border-radius: 18px;
+      padding: 18px; box-shadow: 0 8px 22px rgba(0,0,0,.1); }
+    .selected-line { text-align: center; font-weight: 800; color: var(--muted);
+      margin-bottom: 12px; font-size: .95rem; }
+    .selected-line b { color: var(--red); font-family: 'Bangers', cursive;
+      letter-spacing: 1px; font-weight: 400; font-size: 1.25rem; }
+    textarea { width: 100%; border: 2px solid var(--border); border-radius: 12px;
+      padding: 13px; font-size: 1rem; font-family: inherit; resize: vertical;
+      min-height: 84px; background: #fffdf9; }
+    textarea:focus { outline: none; border-color: var(--orange); }
+    .examples { font-size: .82rem; color: var(--muted); margin-top: 12px; }
+    .examples span { display: inline-block; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5px 10px; margin: 4px 4px 0 0; cursor: pointer;
+      color: var(--ink); transition: background .15s; font-weight: 600; }
+    .examples span:hover { background: #ffd9a8; }
+
+    .verdict-btn { display: block; width: 100%; margin-top: 16px; border: none;
+      border-radius: 14px; padding: 16px; font-family: 'Bangers', cursive;
+      font-size: 1.6rem; letter-spacing: 2px; color: #fff; cursor: pointer;
+      position: relative; overflow: hidden;
+      background: linear-gradient(100deg, var(--red) 0%, var(--red) 34%, var(--blue) 66%, var(--blue) 100%);
+      background-size: 220% 100%; background-position: 0 0;
+      box-shadow: 0 6px 0 rgba(0,0,0,.22), 0 12px 24px rgba(0,0,0,.2);
+      transition: background-position .5s ease, transform .08s;
+      text-shadow: 1px 1px 0 rgba(0,0,0,.28); }
+    .verdict-btn:hover { background-position: 100% 0; }
+    .verdict-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.22); }
+    .verdict-btn:disabled { opacity: .7; cursor: not-allowed; }
+
+    /* ---------- Tam ekran kılıç düellosu ---------- */
+    .duel-overlay { position: fixed; inset: 0; z-index: 999; display: none;
+      align-items: center; justify-content: center; flex-direction: column;
+      background: rgba(30,20,15,.45); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); }
+    .duel-overlay.show { display: flex; }
+    .duel-arena { position: relative; width: 360px; max-width: 90vw; height: 260px; }
+    .sword-svg { position: absolute; top: 50%; left: 50%; width: 150px; height: auto;
+      transform-origin: center;
+      filter: brightness(0) invert(1) drop-shadow(0 4px 8px rgba(0,0,0,.5));
+      -webkit-user-drag: none; pointer-events: none; }
+    .sword-left  { animation: clashL 1.05s ease-in-out infinite; }
+    .sword-right { animation: clashR 1.05s ease-in-out infinite; }
+    @keyframes clashL {
+      0%,100% { transform: translate(-160px,-50%) rotate(-26deg); }
+      46%     { transform: translate(-70px,-50%) rotate(-4deg); }
+      54%     { transform: translate(-66px,-50%) rotate(-6deg); } }
+    @keyframes clashR {
+      0%,100% { transform: translate(-30px,-50%) scaleX(-1) rotate(-26deg); }
+      46%     { transform: translate(-120px,-50%) scaleX(-1) rotate(-4deg); }
+      54%     { transform: translate(-124px,-50%) scaleX(-1) rotate(-6deg); } }
+    .spark { position: absolute; top: 50%; left: 50%; width: 10px; height: 10px;
+      border-radius: 50%; opacity: 0; }
+    .duel-overlay.show .spark { animation: spark 1.05s ease-out infinite; }
+    @keyframes spark {
+      0%,42% { opacity: 0; transform: translate(-50%,-50%) scale(.3); }
+      50%    { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1); }
+      100%   { opacity: 0; transform: translate(calc(var(--tx)*1.7), calc(var(--ty)*1.7)) scale(1.6); } }
+    .duel-label { margin-top: 18px; font-family: 'Bangers', cursive; letter-spacing: 3px;
+      color: #fff; font-size: 1.5rem; text-shadow: 2px 2px 0 rgba(0,0,0,.4); }
+
+    /* ---------- Karar kartı ---------- */
+    .card { max-width: 620px; margin: 24px auto 50px; padding: 0 16px; display: none; }
+    .card.show { display: block; animation: rise .4s ease; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .card-inner { background: var(--card); border: 3px solid var(--ink); border-radius: 18px;
+      overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.14); }
+    .verdict-head { padding: 18px 22px; display: flex; align-items: center; gap: 14px; color: #fff; }
+    .verdict-head.Geçerli { background: var(--gecerli); }
+    .verdict-head.Geçersiz { background: var(--gecersiz); }
+    .verdict-head.Belirsiz { background: var(--belirsiz); }
+    .verdict-head .icon { font-size: 2rem; }
+    .verdict-head .label { font-family: 'Bangers', cursive; font-size: 1.8rem; letter-spacing: 2px; }
+    .verdict-head .conf { margin-left: auto; font-size: .78rem; font-weight: 800;
+      background: rgba(255,255,255,.25); padding: 5px 11px; border-radius: 20px; }
+    .card-body { padding: 20px 22px; }
+    .card-body h3 { font-size: .74rem; text-transform: uppercase; letter-spacing: .6px;
+      color: var(--muted); margin: 0 0 6px; font-weight: 800; }
+    .aciklama { font-size: 1.02rem; line-height: 1.6; margin: 0 0 18px; }
+    .dayanak-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { background: var(--bg2); border: 1px solid var(--border); border-radius: 20px;
+      padding: 5px 12px; font-size: .85rem; font-weight: 700; }
     details { margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 12px; }
-    details summary { cursor: pointer; font-size: 0.85rem; color: var(--accent-dark); font-weight: 600; }
-    .rule-item { background: #faf6ec; border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px 12px; margin-top: 10px; font-size: 0.9rem; line-height: 1.5; }
-    .rule-item b { color: var(--accent-dark); }
-    .loading { text-align: center; color: var(--muted); margin-top: 22px; display: none; }
-    .loading.show { display: block; }
-    .spinner { width: 26px; height: 26px; border: 3px solid var(--border);
-      border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 8px; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    details summary { cursor: pointer; font-size: .85rem; color: var(--blue-dark); font-weight: 800; }
+    .rule-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-top: 10px; font-size: .9rem; line-height: 1.5; }
+    .rule-item b { color: var(--red-dark); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blob, .sword-left, .sword-right, .duel-overlay.show .spark { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>⚖️ Kural Hakemi</h1>
-      <p>Bir oyun seç, durumu yaz — kurallara göre gerekçeli karar alsın.</p>
-    </header>
+  <div class="bg-blobs">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  </div>
 
+  <div class="hero">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.04" numOctaves="3" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="14"/></filter>
+        </defs>
+        <g filter="url(#rough)">
+          <path d="M60 70 Q200 40 380 62 T520 78" stroke="#e63329" stroke-width="34" fill="none" stroke-linecap="round" opacity="0.92"/>
+          <path d="M50 120 Q220 96 420 118 T515 120" stroke="#f5943f" stroke-width="46" fill="none" stroke-linecap="round" opacity="0.85"/>
+          <path d="M120 150 Q260 132 460 150 T520 146" stroke="#3a2fd6" stroke-width="30" fill="none" stroke-linecap="round" opacity="0.9"/>
+        </g>
+      </svg>
+      <div class="logo-text">KURAL HAKEMİ</div>
+    </div>
+    <div class="tagline">Bir oyun seç, durumu anlat — hakem kurallara göre karar versin.</div>
+  </div>
+
+  <div class="deck-section">
+    <div class="deck-hint">↔ Kartı sağa/sola çekerek oyunu seç</div>
+    <div class="deck" id="deck"></div>
+  </div>
+
+  <div class="panel">
     <div class="ask-box">
-      <div class="game-row">
-        <label for="game">Oyun:</label>
-        <select id="game" onchange="updateExamples()"></select>
-      </div>
+      <div class="selected-line">Seçili oyun: <b id="selectedGame">—</b></div>
       <textarea id="query" placeholder="Durumu ya da soruyu buraya yaz..."></textarea>
-      <div class="row">
-        <button id="askBtn" onclick="ask()">Karar İste</button>
-      </div>
       <div class="examples" id="examples"></div>
+      <button class="verdict-btn" id="askBtn" onclick="ask()">HAKEM KARAR VERSİN</button>
     </div>
+  </div>
 
-    <div class="loading" id="loading">
-      <div class="spinner"></div>
-      Hakem kuralları değerlendiriyor...
+  <div class="duel-overlay" id="duel">
+    <div class="duel-arena" id="arena">
+      <img class="sword-svg sword-left" src="/static/images/sword.svg" alt="">
+      <img class="sword-svg sword-right" src="/static/images/sword.svg" alt="">
     </div>
+    <div class="duel-label">Hakem değerlendiriyor...</div>
+  </div>
 
-    <div class="card" id="card">
-      <div class="verdict" id="verdict">
+  <div class="card" id="card">
+    <div class="card-inner">
+      <div class="verdict-head" id="verdict">
         <span class="icon" id="icon"></span>
         <span class="label" id="label"></span>
         <span class="conf" id="conf"></span>
       </div>
-      <div class="body">
+      <div class="card-body">
         <h3>Gerekçe</h3>
         <p class="aciklama" id="aciklama"></p>
         <h3>Dayanak Maddeler</h3>
@@ -110,40 +231,86 @@
   </div>
 
   <script>
-    // Her oyun için örnek sorular
+    const FALLBACK_EMOJI = { "Catan": "🏝️", "UNO": "🎴" };
+    const DEFAULT_EMOJI = "🎲";
     const EXAMPLES = {
       "Catan": [
         "7 attığımda elimde 6 kart var, kart atmam gerekir mi?",
         "İki yerleşimi yan yana kavşaklara kurabilir miyim?",
-        "Satın aldığım şövalye kartını aynı turda oynayabilir miyim?",
-        "Limanım yokken bankayla 4:1 ticaret yapabilir miyim?"
+        "Satın aldığım şövalye kartını aynı turda oynayabilir miyim?"
       ],
       "UNO": [
         "Bana +2 atıldı, üzerine kendi +2 kartımı koyup cezayı geçirebilir miyim?",
         "Elimde uygun renk kart varken Wild Draw Four oynayabilir miyim?",
-        "Kırmızı 7 üstteyken mavi 7 oynayabilir miyim?",
-        "Son kartım Skip kartı olabilir mi?"
+        "Kırmızı 7 üstteyken mavi 7 oynayabilir miyim?"
       ]
     };
+
+    let games = [], current = 0;
+
+    // resim yükleme zinciri: .jpg -> .png -> emoji
+    function imgFallback(img) {
+      if (!img.dataset.triedPng) {
+        img.dataset.triedPng = "1";
+        img.src = "/static/images/" + img.dataset.slug + ".png";
+      } else {
+        const div = document.createElement('div');
+        div.className = 'emoji';
+        div.textContent = img.dataset.emoji;
+        img.replaceWith(div);
+      }
+    }
 
     async function loadGames() {
       const res = await fetch('/games');
       const d = await res.json();
-      const sel = document.getElementById('game');
-      d.games.forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g; opt.textContent = g;
-        sel.appendChild(opt);
-      });
-      updateExamples();
+      games = d.games;
+      buildDeck(); updateSelected();
     }
 
-    function updateExamples() {
-      const game = document.getElementById('game').value;
+    function buildDeck() {
+      const deck = document.getElementById('deck');
+      deck.innerHTML = '';
+      games.forEach((g, i) => {
+        const slug = g.toLowerCase();
+        const emoji = FALLBACK_EMOJI[g] || DEFAULT_EMOJI;
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        card.dataset.index = i;
+        // resim varsa göster (.jpg yoksa .png dener, o da yoksa emojiye düşer)
+        card.innerHTML =
+          '<div class="stripe"></div>' +
+          '<div class="photo">' +
+            '<img src="/static/images/' + slug + '.jpg" alt="' + g + '" ' +
+                 'data-slug="' + slug + '" data-emoji="' + emoji + '" ' +
+                 'onerror="imgFallback(this)">' +
+          '</div>' +
+          '<div class="name">' + g + '</div>';
+        deck.appendChild(card);
+      });
+      layoutDeck(); attachDrag();
+    }
+
+    function layoutDeck() {
+      const cards = [...document.querySelectorAll('.game-card')];
+      const n = cards.length;
+      cards.forEach((card, i) => {
+        let depth = (i - current + n) % n;
+        const offset = depth * 12;
+        const scale = 1 - depth * 0.05;
+        const rot = depth === 0 ? 0 : (depth % 2 ? 3.5 : -3.5);
+        card.style.zIndex = n - depth;
+        card.style.opacity = depth > 3 ? 0 : 1;
+        card.style.transform = `translateY(${offset}px) scale(${scale}) rotate(${rot}deg)`;
+      });
+    }
+
+    function updateSelected() {
+      const g = games[current] || '—';
+      document.getElementById('selectedGame').textContent = g;
       const box = document.getElementById('examples');
-      const list = EXAMPLES[game] || [];
       box.innerHTML = 'Örnekler: ';
-      list.forEach(t => {
+      (EXAMPLES[g] || []).forEach(t => {
         const s = document.createElement('span');
         s.textContent = t;
         s.onclick = () => { document.getElementById('query').value = t; };
@@ -151,69 +318,125 @@
       });
     }
 
+    function attachDrag() {
+      const deck = document.getElementById('deck');
+      let startX = 0, dragging = false, topCard = null, animating = false;
+
+      const topEl = () => [...document.querySelectorAll('.game-card')].find(c => +c.dataset.index === current);
+
+      function down(x, e) {
+        if (animating) return;
+        dragging = true; startX = x; topCard = topEl();
+        if (topCard) topCard.style.transition = 'none';
+        if (e && e.preventDefault) e.preventDefault();
+      }
+      function move(x) {
+        if (!dragging || !topCard) return;
+        const dx = x - startX;
+        topCard.style.transform = `translateX(${dx}px) rotate(${dx * 0.05}deg)`;
+      }
+      function up(x) {
+        if (!dragging || !topCard) return;
+        dragging = false;
+        const dx = x - startX;
+        const card = topCard;
+        topCard = null;
+        if (dx > 70)      swipe(card, 1);   // sağa: sonraki oyun
+        else if (dx < -70) swipe(card, -1); // sola: önceki oyun
+        else { card.style.transition = ''; layoutDeck(); }
+      }
+
+      // kartı ekrandan uçur, sonra deste sırasını değiştir ve yeniden diz
+      function swipe(card, dir) {
+        animating = true;
+        card.style.transition = 'transform .32s ease, opacity .32s ease';
+        card.style.transform = `translateX(${dir * 480}px) rotate(${dir * 24}deg)`;
+        card.style.opacity = '0';
+        setTimeout(() => {
+          if (dir > 0) current = (current + 1) % games.length;
+          else current = (current - 1 + games.length) % games.length;
+          updateSelected();
+          // uçan kartın stilini sıfırla, sonra herkesi yeniden diz
+          card.style.transition = 'none';
+          card.style.opacity = '';
+          layoutDeck();
+          // bir sonraki frame'de geçişleri geri aç
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              document.querySelectorAll('.game-card').forEach(c => c.style.transition = '');
+              animating = false;
+            });
+          });
+        }, 320);
+      }
+
+      deck.addEventListener('mousedown', e => down(e.clientX, e));
+      window.addEventListener('mousemove', e => move(e.clientX));
+      window.addEventListener('mouseup', e => up(e.clientX));
+      deck.addEventListener('touchstart', e => down(e.touches[0].clientX), {passive:true});
+      deck.addEventListener('touchmove', e => move(e.touches[0].clientX), {passive:true});
+      deck.addEventListener('touchend', e => up(e.changedTouches[0].clientX));
+    }
+
+    function makeSparks() {
+      const arena = document.getElementById('arena');
+      arena.querySelectorAll('.spark').forEach(s => s.remove());
+      const colors = ['#e63329', '#3a2fd6', '#f5943f', '#ffd84d'];
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement('div');
+        s.className = 'spark';
+        const ang = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 90;
+        s.style.setProperty('--tx', `calc(-50% + ${Math.cos(ang)*dist}px)`);
+        s.style.setProperty('--ty', `calc(-50% + ${Math.sin(ang)*dist}px)`);
+        const sz = 6 + Math.random()*12;
+        s.style.width = sz+'px'; s.style.height = sz+'px';
+        s.style.background = colors[i % colors.length];
+        s.style.animationDelay = (Math.random()*.25)+'s';
+        arena.appendChild(s);
+      }
+    }
+
     async function ask() {
       const query = document.getElementById('query').value.trim();
-      const game = document.getElementById('game').value;
+      const game = games[current];
       if (!query) return;
-
       const btn = document.getElementById('askBtn');
-      const loading = document.getElementById('loading');
+      const duel = document.getElementById('duel');
       const card = document.getElementById('card');
-      btn.disabled = true;
-      card.classList.remove('show');
-      loading.classList.add('show');
-
+      btn.disabled = true; card.classList.remove('show');
+      makeSparks(); duel.classList.add('show');
       try {
-        const res = await fetch('/ask', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query, game })
-        });
+        const res = await fetch('/ask', { method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ query, game }) });
         const d = await res.json();
         if (d.error) { alert('Hata: ' + d.error); return; }
         render(d);
-      } catch (e) {
-        alert('Hata: ' + e.message);
-      } finally {
-        btn.disabled = false;
-        loading.classList.remove('show');
-      }
+      } catch (e) { alert('Hata: ' + e.message); }
+      finally { btn.disabled = false; duel.classList.remove('show'); }
     }
 
     function render(d) {
       const karar = d.karar || 'Belirsiz';
-      const icons = { 'Geçerli': '✓', 'Geçersiz': '✗', 'Belirsiz': '?' };
-      const verdict = document.getElementById('verdict');
-      verdict.className = 'verdict ' + karar;
+      const icons = { 'Geçerli':'✓', 'Geçersiz':'✗', 'Belirsiz':'?' };
+      const v = document.getElementById('verdict');
+      v.className = 'verdict-head ' + karar;
       document.getElementById('icon').textContent = icons[karar] || '?';
       document.getElementById('label').textContent = karar;
       document.getElementById('conf').textContent = 'güven: ' + (d.guven || '—');
       document.getElementById('aciklama').textContent = d.aciklama || '';
-
-      const dayanak = document.getElementById('dayanak');
-      dayanak.innerHTML = '';
-      (d.dayanak || []).forEach(t => {
-        const chip = document.createElement('span');
-        chip.className = 'chip'; chip.textContent = t;
-        dayanak.appendChild(chip);
-      });
-
-      const rules = document.getElementById('rules');
-      rules.innerHTML = '';
-      (d.getirilen_maddeler || []).forEach(r => {
-        const div = document.createElement('div');
-        div.className = 'rule-item';
-        div.innerHTML = '<b>' + r.baslik + '</b><br>' + r.metin;
-        rules.appendChild(div);
-      });
-
+      const dayanak = document.getElementById('dayanak'); dayanak.innerHTML = '';
+      (d.dayanak || []).forEach(t => { const c=document.createElement('span');
+        c.className='chip'; c.textContent=t; dayanak.appendChild(c); });
+      const rules = document.getElementById('rules'); rules.innerHTML = '';
+      (d.getirilen_maddeler || []).forEach(r => { const div=document.createElement('div');
+        div.className='rule-item'; div.innerHTML='<b>'+r.baslik+'</b><br>'+r.metin; rules.appendChild(div); });
       document.getElementById('card').classList.add('show');
     }
 
     document.getElementById('query').addEventListener('keydown', e => {
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ask();
     });
-
     loadGames();
   </script>
 </body>
