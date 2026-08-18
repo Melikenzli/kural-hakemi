@@ -1,0 +1,86 @@
+[
+  {
+    "id": "monopoly-amac",
+    "oyun": "Monopoly",
+    "topic": "Oyunun Amacı",
+    "text": "Monopoly'de amaç mülk alıp geliştirerek en zengin oyuncu olmak ve diğer tüm oyuncuları iflas ettirmektir. İflas etmeden ayakta kalan son oyuncu oyunu kazanır. Alternatif olarak süre sınırı konup en yüksek toplam varlığa (nakit + mülk + bina değeri) sahip oyuncu kazanan sayılabilir."
+  },
+  {
+    "id": "monopoly-satin-alma-artirma",
+    "oyun": "Monopoly",
+    "topic": "Mülk Satın Alma ve Açık Artırma",
+    "text": "Sahipsiz bir mülke geldiğinde onu banka fiyatına satın alabilirsin. ÖNEMLİ: Satın almak istemezsen, mülk resmi kurala göre HEMEN açık artırmaya çıkar ve tüm oyuncular (mülke gelen oyuncu dahil) teklif verebilir. Açık artırma herhangi bir tutardan başlar, en yüksek teklifi veren alır ve parayı bankaya öder. Bir mülkü yalnızca üzerine geldiğinde ve sahipsizken doğrudan bankadan alabilirsin; başka zaman doğrudan bankadan mülk alınmaz (sadece açık artırma veya takas)."
+  },
+  {
+    "id": "monopoly-hapis-giris",
+    "oyun": "Monopoly",
+    "topic": "Hapse Girme",
+    "text": "Şu durumlarda hapse girersin: 'Hapse Git' karesine gelmek, 'Hapse Git' kartı çekmek, ya da üst üste 3 kez çift atmak. Hapse girdiğinde sıran biter. Hapisteyken pul (token) hareket etmez, ama bu tam bir ceza değildir — hapisteyken yapabildiklerin ayrı bir maddede açıklanmıştır."
+  },
+  {
+    "id": "monopoly-hapiste-yapilabilecekler",
+    "oyun": "Monopoly",
+    "topic": "Hapisteyken Neler Yapılabilir",
+    "text": "Resmi Hasbro kurallarına göre hapis yalnızca HAREKETİ durdurur; başka hiçbir şeyi engellemez. Hapisteyken şunları yapabilirsin: kira toplamak, açık artırmalara teklif vermek, mülk ipotek etmek, ev/otel satın almak (eşit yapım kuralına uyarak) ve diğer oyuncularla takas yapmak. Yani hapisteki mülklerin kira kazanmaya devam eder. Tek yapamadığın şey pulunu hareket ettirmektir."
+  },
+  {
+    "id": "monopoly-hapisten-cikma",
+    "oyun": "Monopoly",
+    "topic": "Hapisten Çıkma",
+    "text": "Hapisten üç yolla çıkılır: (1) sıranda çift atmak (atınca çıkıp o zarla ilerlersin, ama tekrar zar atmazsın), (2) 50 lira ceza ödeyip çıkmak, (3) 'Hapisten Çıkış Kartı' kullanmak. Çift atmayı 3 turda başaramazsan, üçüncü turun sonunda 50 lira ödemek ZORUNDASIN ve o son attığın zarla ilerlersin."
+  },
+  {
+    "id": "monopoly-tekel-cift-kira",
+    "oyun": "Monopoly",
+    "topic": "Tekel ve Çift Kira",
+    "text": "Bir renk grubundaki tüm mülklerin tapusuna sahip olursan o renkte tekel (monopoly) kurarsın. Tekel sahibi, o gruptaki ÜZERİNDE BİNA OLMAYAN mülkler için bile çift kira alabilir. Bu kural, aynı gruptaki başka bir mülk ipotekli olsa dahi ipotekli olmayan mülkler için geçerlidir. Ev/otel dikildiğinde kira çok daha yükselir."
+  },
+  {
+    "id": "monopoly-ev-esit-yapim",
+    "oyun": "Monopoly",
+    "topic": "Ev Yapımı ve Eşit Yapım Kuralı",
+    "text": "Ev dikebilmek için o renk grubunun TAMAMINA sahip olman gerekir. EŞİT YAPIM KURALI: Evler bir renk grubuna eşit dağıtılmalıdır — grup içindeki mülkler arasındaki ev farkı asla 1'den fazla olamaz. Yani bir mülke ikinci evi dikmeden önce gruptaki diğer mülklerin her birinde en az bir ev olmalı. Evler önce dikilir; otel ancak bir mülkte 4 ev olduktan sonra kurulur."
+  },
+  {
+    "id": "monopoly-ev-kitligi-artirma",
+    "oyun": "Monopoly",
+    "topic": "Ev/Otel Kıtlığı ve Açık Artırma",
+    "text": "Bankadaki ev veya otel sayısı sınırlıdır. İki veya daha fazla oyuncu bankada olandan fazla ev/otel almak isterse, mevcut binalar en yüksek teklifi verene açık artırmayla satılır. Ev/oteller bankaya istenildiği zaman, ödenen fiyatın yarısına geri satılabilir."
+  },
+  {
+    "id": "monopoly-ipotek",
+    "oyun": "Monopoly",
+    "topic": "İpotek (Mortgage)",
+    "text": "Nakit gerektiğinde mülkü bankaya ipotek edebilirsin: karşılığında mülk fiyatının yarısını (tapuda yazılı ipotek değeri) alırsın. Sonra ipotek değeri + %10 faiz ödeyerek ipoteği kaldırabilirsin. ÖNEMLİ: Bir renk grubundaki herhangi bir mülkü ipotek etmeden önce, o gruptaki TÜM ev ve otelleri bankaya (yarı fiyatına) geri satmak zorundasın. İpotekli mülkün üzerine kira alınamaz."
+  },
+  {
+    "id": "monopoly-kira-isteme",
+    "oyun": "Monopoly",
+    "topic": "Kira İsteme Kuralı",
+    "text": "Kira otomatik gelmez — mülk sahibinin kirayı İSTEMESİ gerekir. Sahip, kirayı bir sonraki ikinci oyuncu zar atmadan önce istemezse o kirayı alamaz (hakkı yanar). İpotekli mülkler için kira alınamaz."
+  },
+  {
+    "id": "monopoly-cift-atma",
+    "oyun": "Monopoly",
+    "topic": "Çift Atma",
+    "text": "Çift atarsan turunu oynar ve tekrar zar atarsın. Ancak üst üste 3 kez çift atarsan doğrudan hapse gidersin (üçüncü çiftle ilerlemezsin). Çift atmanın avantajı ekstra tur, dezavantajı üçlü çift riskidir."
+  },
+  {
+    "id": "monopoly-takas",
+    "oyun": "Monopoly",
+    "topic": "Takas (Trade)",
+    "text": "Oyuncular her an, hatta sıraları değilken bile takas önerebilir. Takasta üç tür varlık el değiştirebilir: para, mülkler ve 'Hapisten Çıkış Kartı'. Tutarı taraflar belirler. ÖNEMLİ: Üzerinde bina bulunan bir renk grubundaki mülk başka oyuncuya satılamaz/takas edilemez — önce o gruptaki tüm binaların bankaya (yarı fiyatına) satılması gerekir. Üzeri boş mülkler, demiryolları ve hizmetler ise oyuncular arasında anlaşılan herhangi bir fiyata özel olarak satılabilir."
+  },
+  {
+    "id": "monopoly-iflas",
+    "oyun": "Monopoly",
+    "topic": "İflas (Bankruptcy)",
+    "text": "Borcunu ev/otel satıp mülk ipotek ederek bile ödeyemiyorsan iflas edersin. Başka bir oyuncuya borçluysan tüm varlıkların (ipotekli mülkler dahil) ona geçer. Bankaya borçluysan (vergi/ceza nedeniyle) tüm varlıkların bankaya geçer ve banka binalar hariç tüm mülkleri hemen açık artırmayla satar. Oyun, biri hariç tüm oyuncular iflas edince biter."
+  },
+  {
+    "id": "monopoly-go-para",
+    "oyun": "Monopoly",
+    "topic": "BAŞLANGIÇ'tan Para Alma",
+    "text": "BAŞLANGIÇ (GO) karesinden geçtiğinde ya da tam üzerine geldiğinde bankadan 200 lira alırsın. Resmi kuralda BAŞLANGIÇ tam üzerine gelmek ekstra para (örn. çift) kazandırmaz; bu bir ev kuralıdır."
+  }
+]
