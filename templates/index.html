@@ -107,7 +107,7 @@
       margin-left: -150px; border-radius: 22px; background: var(--card);
       border: 4px solid var(--ink); box-shadow: 0 16px 34px rgba(0,0,0,.22);
       cursor: grab; overflow: hidden; user-select: none;
-      transition: transform .35s cubic-bezier(.2,.8,.3,1), opacity .35s; }
+      transition: transform .35s cubic-bezier(.2,.8,.3,1), opacity .35s, border-color .5s ease; }
     .game-card:active { cursor: grabbing; }
     .game-card .stripe { position: absolute; top: 0; left: 0; right: 0; height: 10px;
       background: linear-gradient(90deg, var(--red), var(--orange), var(--blue)); z-index: 3; }
@@ -118,21 +118,24 @@
     .game-card .photo .emoji { font-size: 7rem; }
     .game-card .name { position: absolute; bottom: 0; left: 0; right: 0; height: 66px;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Bangers', cursive; font-size: 2.3rem; letter-spacing: 2px;
-      color: var(--ink); background: var(--card); border-top: 3px solid var(--ink); z-index: 2; }
+      font-family: 'Bangers', cursive; font-size: 2.6rem; letter-spacing: 3px;
+      color: var(--ink); background: var(--card); border-top: 4px solid var(--ink); z-index: 2;
+      text-shadow: 2px 2px 0 rgba(0,0,0,.18); -webkit-text-stroke: 1px var(--ink);
+      transition: border-color .5s ease; }
     .game-card:hover { transform: translateY(-16px) scale(1.03) !important; }
 
     /* ---------- Panel / soru ---------- */
     .panel { width: 100%; }
     .ask-box { background: var(--card); border: 3px solid var(--ink); border-radius: 18px;
-      padding: 26px; box-shadow: 0 8px 22px rgba(0,0,0,.1); }
+      padding: 26px; box-shadow: 0 8px 22px rgba(0,0,0,.1);
+      transition: background .5s ease; }
     .selected-line { text-align: center; font-weight: 800; color: var(--muted);
       margin-bottom: 16px; font-size: 1.05rem; }
     .selected-line b { color: var(--red); font-family: 'Bangers', cursive;
       letter-spacing: 1px; font-weight: 400; font-size: 1.4rem; }
     textarea { width: 100%; border: 2px solid var(--border); border-radius: 12px;
       padding: 16px; font-size: 1.08rem; font-family: inherit; resize: vertical;
-      min-height: 130px; background: #fffdf9; }
+      min-height: 130px; background: rgba(255,255,255,.75); }
     textarea:focus { outline: none; border-color: var(--orange); }
     .examples { font-size: .9rem; color: var(--muted); margin-top: 16px; }
     .examples span { display: inline-block; background: var(--bg2); border: 1px solid var(--border);
@@ -305,6 +308,20 @@
 
   <script>
     const FALLBACK_EMOJI = { "Catan": "🏝️", "UNO": "🎴", "Monopoly": "🎩" };
+    // her oyunun kendi kutu rengi
+    const GAME_COLOR = {
+      "Catan":    "#ffe3c2",  // turuncu
+      "UNO":      "#ffd6dc",  // pembe-kırmızı arası
+      "Monopoly": "#cfe6ff"   // açık mavi
+    };
+    const DEFAULT_COLOR = "#ffffff";
+    // her oyunun kart çerçeve rengi (canlı tonlar)
+    const GAME_BORDER = {
+      "Catan":    "#e8821e",  // turuncu
+      "UNO":      "#e01f3d",  // kırmızı
+      "Monopoly": "#1f6fe0"   // mavi
+    };
+    const DEFAULT_BORDER = "#201a17";
     const DEFAULT_EMOJI = "🎲";
     const EXAMPLES = {
       "Catan": [
@@ -380,12 +397,29 @@
         card.style.zIndex = n - depth;
         card.style.opacity = depth > 3 ? 0 : 1;
         card.style.transform = `translateY(${offset}px) scale(${scale}) rotate(${rot}deg)`;
+        // alttaki kartlar varsayılan çerçeve; en üsttekini updateSelected boyar
+        if (depth !== 0) {
+          card.style.borderColor = DEFAULT_BORDER;
+          const nm = card.querySelector('.name');
+          if (nm) nm.style.borderTopColor = DEFAULT_BORDER;
+        }
       });
     }
 
     function updateSelected() {
       const g = games[current] || '—';
       document.getElementById('selectedGame').textContent = g;
+      // seçili oyuna göre soru kutusunun rengini değiştir
+      const askBox = document.querySelector('.ask-box');
+      if (askBox) askBox.style.background = GAME_COLOR[g] || DEFAULT_COLOR;
+      // en üstteki kartın çerçevesini oyuna göre boya
+      const border = GAME_BORDER[g] || DEFAULT_BORDER;
+      const top = [...document.querySelectorAll('.game-card')].find(c => +c.dataset.index === current);
+      if (top) {
+        top.style.borderColor = border;
+        const nm = top.querySelector('.name');
+        if (nm) nm.style.borderTopColor = border;
+      }
       const box = document.getElementById('examples');
       box.innerHTML = 'Örnekler: ';
       (EXAMPLES[g] || []).forEach(t => {
