@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kural Hakemi</title>
+  <style>
+    :root {
+      --bg: #f4ede0; --card: #fffdf8; --border: #d9c9a8;
+      --accent: #b5341f; --accent-dark: #8a2818; --text: #2e2a24; --muted: #7a7266;
+      --gecerli: #2e7d32; --gecersiz: #c62828; --belirsiz: #ef6c00;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); display: flex; justify-content: center; padding: 32px 16px; }
+    .wrap { width: 100%; max-width: 720px; }
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 { font-size: 1.8rem; color: var(--accent-dark); margin: 0 0 4px; letter-spacing: -0.5px; }
+    header p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    .ask-box { background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+    .game-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .game-row label { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    select { border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
+      font-size: 1rem; font-family: inherit; background: #fff; cursor: pointer; flex: 1; }
+    select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    textarea { width: 100%; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 1rem; font-family: inherit; resize: vertical; min-height: 80px; background: #fff; }
+    textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .row { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
+    button { background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 12px 22px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background .15s; }
+    button:hover { background: var(--accent-dark); }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .examples { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
+    .examples span { display: inline-block; background: #efe6d4; border-radius: 6px;
+      padding: 4px 9px; margin: 3px 3px 0 0; cursor: pointer; color: var(--text); }
+    .examples span:hover { background: #e3d6bd; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      margin-top: 22px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.05); display: none; }
+    .card.show { display: block; }
+    .verdict { padding: 18px 20px; display: flex; align-items: center; gap: 14px; color: #fff; }
+    .verdict.Geçerli { background: var(--gecerli); }
+    .verdict.Geçersiz { background: var(--gecersiz); }
+    .verdict.Belirsiz { background: var(--belirsiz); }
+    .verdict .icon { font-size: 1.8rem; }
+    .verdict .label { font-size: 1.35rem; font-weight: 700; }
+    .verdict .conf { margin-left: auto; font-size: 0.8rem; opacity: .9;
+      background: rgba(255,255,255,.2); padding: 4px 10px; border-radius: 20px; }
+    .body { padding: 18px 20px; }
+    .body h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: .5px;
+      color: var(--muted); margin: 0 0 6px; }
+    .aciklama { font-size: 1rem; line-height: 1.55; margin: 0 0 18px; }
+    .dayanak-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .chip { background: #efe6d4; border: 1px solid var(--border); border-radius: 20px;
+      padding: 5px 12px; font-size: 0.85rem; font-weight: 500; }
+    details { margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 12px; }
+    details summary { cursor: pointer; font-size: 0.85rem; color: var(--accent-dark); font-weight: 600; }
+    .rule-item { background: #faf6ec; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; margin-top: 10px; font-size: 0.9rem; line-height: 1.5; }
+    .rule-item b { color: var(--accent-dark); }
+    .loading { text-align: center; color: var(--muted); margin-top: 22px; display: none; }
+    .loading.show { display: block; }
+    .spinner { width: 26px; height: 26px; border: 3px solid var(--border);
+      border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>⚖️ Kural Hakemi</h1>
+      <p>Bir oyun seç, durumu yaz — kurallara göre gerekçeli karar alsın.</p>
+    </header>
+
+    <div class="ask-box">
+      <div class="game-row">
+        <label for="game">Oyun:</label>
+        <select id="game" onchange="updateExamples()"></select>
+      </div>
+      <textarea id="query" placeholder="Durumu ya da soruyu buraya yaz..."></textarea>
+      <div class="row">
+        <button id="askBtn" onclick="ask()">Karar İste</button>
+      </div>
+      <div class="examples" id="examples"></div>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      Hakem kuralları değerlendiriyor...
+    </div>
+
+    <div class="card" id="card">
+      <div class="verdict" id="verdict">
+        <span class="icon" id="icon"></span>
+        <span class="label" id="label"></span>
+        <span class="conf" id="conf"></span>
+      </div>
+      <div class="body">
+        <h3>Gerekçe</h3>
+        <p class="aciklama" id="aciklama"></p>
+        <h3>Dayanak Maddeler</h3>
+        <div class="dayanak-list" id="dayanak"></div>
+        <details>
+          <summary>Değerlendirilen kural maddelerini göster</summary>
+          <div id="rules"></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Her oyun için örnek sorular
+    const EXAMPLES = {
+      "Catan": [
+        "7 attığımda elimde 6 kart var, kart atmam gerekir mi?",
+        "İki yerleşimi yan yana kavşaklara kurabilir miyim?",
+        "Satın aldığım şövalye kartını aynı turda oynayabilir miyim?",
+        "Limanım yokken bankayla 4:1 ticaret yapabilir miyim?"
+      ],
+      "UNO": [
+        "Bana +2 atıldı, üzerine kendi +2 kartımı koyup cezayı geçirebilir miyim?",
+        "Elimde uygun renk kart varken Wild Draw Four oynayabilir miyim?",
+        "Kırmızı 7 üstteyken mavi 7 oynayabilir miyim?",
+        "Son kartım Skip kartı olabilir mi?"
+      ]
+    };
+
+    async function loadGames() {
+      const res = await fetch('/games');
+      const d = await res.json();
+      const sel = document.getElementById('game');
+      d.games.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g; opt.textContent = g;
+        sel.appendChild(opt);
+      });
+      updateExamples();
+    }
+
+    function updateExamples() {
+      const game = document.getElementById('game').value;
+      const box = document.getElementById('examples');
+      const list = EXAMPLES[game] || [];
+      box.innerHTML = 'Örnekler: ';
+      list.forEach(t => {
+        const s = document.createElement('span');
+        s.textContent = t;
+        s.onclick = () => { document.getElementById('query').value = t; };
+        box.appendChild(s);
+      });
+    }
+
+    async function ask() {
+      const query = document.getElementById('query').value.trim();
+      const game = document.getElementById('game').value;
+      if (!query) return;
+
+      const btn = document.getElementById('askBtn');
+      const loading = document.getElementById('loading');
+      const card = document.getElementById('card');
+      btn.disabled = true;
+      card.classList.remove('show');
+      loading.classList.add('show');
+
+      try {
+        const res = await fetch('/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, game })
+        });
+        const d = await res.json();
+        if (d.error) { alert('Hata: ' + d.error); return; }
+        render(d);
+      } catch (e) {
+        alert('Hata: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        loading.classList.remove('show');
+      }
+    }
+
+    function render(d) {
+      const karar = d.karar || 'Belirsiz';
+      const icons = { 'Geçerli': '✓', 'Geçersiz': '✗', 'Belirsiz': '?' };
+      const verdict = document.getElementById('verdict');
+      verdict.className = 'verdict ' + karar;
+      document.getElementById('icon').textContent = icons[karar] || '?';
+      document.getElementById('label').textContent = karar;
+      document.getElementById('conf').textContent = 'güven: ' + (d.guven || '—');
+      document.getElementById('aciklama').textContent = d.aciklama || '';
+
+      const dayanak = document.getElementById('dayanak');
+      dayanak.innerHTML = '';
+      (d.dayanak || []).forEach(t => {
+        const chip = document.createElement('span');
+        chip.className = 'chip'; chip.textContent = t;
+        dayanak.appendChild(chip);
+      });
+
+      const rules = document.getElementById('rules');
+      rules.innerHTML = '';
+      (d.getirilen_maddeler || []).forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'rule-item';
+        div.innerHTML = '<b>' + r.baslik + '</b><br>' + r.metin;
+        rules.appendChild(div);
+      });
+
+      document.getElementById('card').classList.add('show');
+    }
+
+    document.getElementById('query').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ask();
+    });
+
+    loadGames();
+  </script>
+</body>
+</html>

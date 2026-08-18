@@ -1,0 +1,146 @@
+[
+  {
+    "id": "build-general",
+    "topic": "İnşa (Genel)",
+    "text": "Kaynak üretimi için zar attıktan ve ticareti bitirdikten sonra inşa edebilirsin. İnşa etmek için gerekli kaynak kartı kombinasyonunu bankaya geri verirsin. Yeterli kaynağın olduğu ve malzeme stokta kaldığı sürece istediğin kadar parça inşa edip kart alabilirsin. Her oyuncunun stoğu sınırlıdır: en fazla 15 yol, 5 yerleşim ve 4 şehir. Şehir inşa edersen yerleşim parçası stoğuna geri döner.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "road-cost-rules",
+    "topic": "Yol",
+    "text": "Yol maliyeti: 1 kerpiç (brick) + 1 kereste (lumber). Yeni bir yol daima mevcut yollarından, yerleşimlerinden veya şehirlerinden birine bağlanmalıdır. Her yol kenarına (path) sadece 1 yol inşa edilebilir. Yollar sadece En Uzun Yol özel kartını elinde tutuyorsan zafer puanı verir.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "settlement-cost-rules",
+    "topic": "Yerleşim",
+    "text": "Yerleşim maliyeti: 1 kerpiç + 1 kereste + 1 yün (wool) + 1 tahıl (grain). Yerleşimler kavşaklara (üç altıgenin buluştuğu köşe) inşa edilir. İki koşul gerekir: (1) yerleşim daima kendi yollarından en az birine bağlı olmalı, (2) Mesafe Kuralına uyulmalı. Her yerleşim 1 zafer puanı değerindedir.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "distance-rule",
+    "topic": "Mesafe Kuralı",
+    "text": "Mesafe Kuralı: Bir yerleşimi ancak bitişik 3 kavşağın hepsi boşsa (hiçbirinde yerleşim veya şehir yoksa — kendininki dahil) bir kavşağa inşa edebilirsin. Yani iki yerleşim asla yan yana kavşaklarda olamaz; aralarında en az bir boş kavşak bulunmalıdır.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "city-cost-rules",
+    "topic": "Şehir",
+    "text": "Şehir maliyeti: 3 cevher (ore) + 2 tahıl (grain). Şehir doğrudan inşa edilemez; sadece mevcut bir yerleşimi yükselterek elde edilir. Yerleşim parçası stoğa geri döner, yerine şehir konur. Şehirler yerleşimin iki katı kaynak üretir (bitişik hex ürettiğinde 2 kaynak kartı). Her şehir 2 zafer puanı değerindedir.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "dev-card-cost",
+    "topic": "Gelişme Kartı",
+    "text": "Gelişme kartı (development card) maliyeti: 1 cevher (ore) + 1 yün (wool) + 1 tahıl (grain). Desteden en üstteki kart çekilir. Üç tür vardır: şövalye (knight), ilerleme (progress), zafer puanı (victory point). Gelişme kartları asla stoğa geri dönmez ve deste boşsa satın alınamaz. Kartları kullanana kadar elinde gizli tutarsın.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "turn-order",
+    "topic": "Tur Sırası",
+    "text": "Turda 3 aşama sırayla yapılır: (1) Kaynak üretimi için zar at (sonuç tüm oyunculara uygulanır), (2) Ticaret — diğer oyuncularla (domestic) ve/veya bankayla (maritime) ticaret, (3) İnşa. Turun herhangi bir anında 1 gelişme kartı oynayabilirsin. Bitince zarları solundaki oyuncuya verirsin.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "resource-production",
+    "topic": "Kaynak Üretimi",
+    "text": "Turun başında iki zar atılır. Toplam, hangi hexlerin kaynak ürettiğini belirler. Rakamı gelen hexe bitişik yerleşimi olan her oyuncu 1 kaynak kartı, şehri olan 2 kaynak kartı alır. '2' ve '12' sadece bir kez, diğer rakamlar iki kez bulunur. Bankada bir kaynaktan yeterince yoksa ve birden fazla oyuncuyu etkiliyorsa, o tur o kaynaktan kimse alamaz; sadece tek oyuncuyu etkiliyorsa kalan verilir.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "domestic-trade",
+    "topic": "Oyuncu Ticareti (Domestic)",
+    "text": "Kendi turunda diğer oyuncularla kaynak ticareti yapabilirsin. Önemli: ticaret ancak sıradaki oyuncuyla yapılır; diğer oyuncular kendi aralarında ticaret yapamaz. İstediğin kadar ticaret yapabilirsin. Kart bağışlayamazsın ve aynı kaynağı aynı kaynakla takas edemezsin (örn. 2 yün için 1 yün olmaz).",
+    "oyun": "Catan"
+  },
+  {
+    "id": "maritime-trade",
+    "topic": "Deniz Ticareti (Maritime)",
+    "text": "Diğer oyuncular olmadan bankayla ticaret. Temel oran 4:1 — 4 aynı kaynağı verip istediğin 1 kaynağı alırsın; bunun için limana gerek yok, 4:1 her zaman mümkündür. Genel limanda (generic harbor) 3:1: 3 aynı kaynağı 1 kaynağa. Özel limanda (special harbor) 2:1: sadece o limanın gösterdiği kaynak türü için geçerli. Limandan yararlanmak için o liman kavşağında yerleşim/şehir kurmuş olmalısın.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "robber-seven",
+    "topic": "7 Atma ve Haydut",
+    "text": "'7' atılırsa kimse kaynak almaz. Elinde 7'den fazla (yani 8+) kaynak kartı olan her oyuncu kartlarının yarısını (tek sayıysa aşağı yuvarlanır) bankaya iade eder. Sonra 7'yi atan oyuncu haydutu (robber) başka herhangi bir hexin rakam token'ına ya da çöl hexine taşır. Ardından o hexe bitişik yerleşim/şehri olan bir oyuncudan rastgele 1 kart çalar. Haydut mutlaka taşınmalı, aynı hexte bırakılamaz.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "robber-effect",
+    "topic": "Haydut Etkisi",
+    "text": "Haydut oyuna çölde başlar. Sadece '7' atılınca veya şövalye kartı oynanınca taşınır. Bulunduğu hex kaynak üretmez: o hexe bitişik yerleşim/şehirleri olan oyuncular haydut oradayken o hexten kaynak almaz. Haydutun bulunduğu hexin üretim rakamı gelse bile bitişik yerleşim/şehir sahipleri kaynak alamaz.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "knight-card",
+    "topic": "Şövalye Kartı (Knight)",
+    "text": "Şövalye kartı oynayınca hemen haydutu taşırsın (7 atma prosedürünün 1 ve 2. adımları — taşı ve bir oyuncudan rastgele kart çal), ancak kart atma aşaması olmaz. Oynanan şövalye kartı önüne açık konur. İlk 3 şövalye kartını açan oyuncu 'En Büyük Ordu' (Largest Army) kartını (2 zafer puanı) alır. Aynı turda satın aldığın kartı o turda oynayamazsın.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "progress-cards",
+    "topic": "İlerleme Kartları (Progress)",
+    "text": "İlerleme kartları yeşil çerçevelidir, 3 çeşitten ikişer tane vardır. Yol İnşası (Road Building): hemen 2 bedava yol koyarsın. Bereket Yılı (Year of Plenty): bankadan istediğin 2 kaynağı alırsın. Tekel (Monopoly): 1 kaynak türü ilan edersin, diğer tüm oyuncular ellerindeki o türden tüm kartları sana verir. Oynandıktan sonra kart oyundan çıkar.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "victory-point-cards",
+    "topic": "Zafer Puanı Kartları (Victory Point)",
+    "text": "Zafer puanı kartları turuncu çerçevelidir, her biri 1 zafer puanı. Gizli tutulur; sadece kendi turunda ve bu kartlarla 10 puana ulaştığında (kazanmak için) açılır. İstisna: satın aldığın kart bir zafer puanı kartıysa ve seni 10 puana çıkarıyorsa, aynı turda hemen açıp kazanabilirsin. Bir turda istediğin kadar VP kartı oynayabilirsin.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "largest-army",
+    "topic": "En Büyük Ordu (Largest Army)",
+    "text": "3 şövalye kartı oynayan ilk oyuncu 'En Büyük Ordu' özel kartını (2 zafer puanı) alır. Başka bir oyuncu senden daha fazla açık şövalye kartı oynarsa, kartı ve 2 puanı hemen o alır.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "longest-road",
+    "topic": "En Uzun Yol (Longest Road)",
+    "text": "En az 5 kesintisiz yol parçasından oluşan sürekli bir yol inşa eden ilk oyuncu 'En Uzun Yol' özel kartını (2 zafer puanı) alır. Yol ağı dallanıyorsa sadece en uzun tek dal sayılır (çatallar sayılmaz). Başka bir oyuncu daha uzun yol yaparsa kartı ve 2 puanı o alır — bu 4 puanlık bir değişim yaratır. Bir rakip, yolunun üzerindeki boş bir kavşağa yerleşim kurarak yolunu ikiye bölebilir.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "longest-road-tie",
+    "topic": "En Uzun Yol — Beraberlik",
+    "text": "Yolun bölünüp beraberliğe düşersen kartı hâlâ elinde tutarsın. Ancak artık en uzun yola sahip değilsen ve iki veya daha fazla oyuncu yeni en uzun yolda berabere kalırsa, 'En Uzun Yol' kartı kenara konur. 5+ parçalık yolu olan kimse kalmazsa da öyle. Kart, yalnızca tek bir oyuncunun (en az 5 parçalık) en uzun yolu olduğunda tekrar oyuna girer.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "play-dev-card-timing",
+    "topic": "Gelişme Kartı Oynama Zamanı",
+    "text": "Turun herhangi bir anında (hatta zar atmadan önce) 1 gelişme kartı oynayabilirsin — ya 1 şövalye ya da 1 ilerleme kartı. Aynı turda satın aldığın bir kartı o turda oynayamazsın. İstisna: seni 10 puana çıkaran zafer puanı kartı, satın alındığı turda bile açılabilir. Zafer puanı kartları bu 'tur başına 1 kart' sınırına girmez.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "ending-game",
+    "topic": "Oyunun Bitişi",
+    "text": "Kendi turunda 10 veya daha fazla zafer puanına ulaşırsan oyun biter ve kazanırsın. Kazanmak yalnızca kendi turunda gerçekleşir. Başka birinin turunda 10 puana ulaştığını fark edersen, kazandığını ilan etmek için kendi sıranı beklemelisin.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "coast-harbor",
+    "topic": "Kıyı ve Liman",
+    "text": "Bir hex denize (çerçeve parçası) bitişikse 'kıyı' denir. Kıyı boyunca yol inşa edebilir, deniz kenarındaki kavşaklara yerleşim kurup şehre yükseltebilirsin. Kıyı kavşakları sadece 1 veya 2 hexe bitişik olduğundan daha az kaynak üretir, ancak sıklıkla limanlarda bulunur ve deniz ticaretinde avantaj sağlar.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "setup-phase",
+    "topic": "Kurulum Aşaması",
+    "text": "Kurulum 2 turludur. Her oyuncu tur başına 1 yol ve 1 yerleşim koyar. 1. Tur: en yüksek zar atan başlar, saat yönünde devam eder. 2. Tur: son koyan oyuncu başlar, saat yönünün tersine devam eder (yani başlangıç oyuncusu ikinci yerleşimini en son koyar). İkinci yerleşim herhangi bir boş kavşağa (Mesafe Kuralına uyarak) konabilir, ilk yerleşime bağlanması gerekmez. İkinci yerleşim kurulduktan hemen sonra oyuncu ona bitişik hexlerden başlangıç kaynaklarını alır.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "settlement-supply-limit",
+    "topic": "Yerleşim Stok Sınırı",
+    "text": "Her oyuncunun sadece 5 yerleşimi vardır. 5 yerleşiminin hepsini kurmuşsan, başka yerleşim kurabilmek için önce bir yerleşimini şehre yükseltmen gerekir; böylece yerleşim parçası stoğuna geri döner.",
+    "oyun": "Catan"
+  },
+  {
+    "id": "intersections-paths",
+    "topic": "Kavşaklar ve Yol Kenarları",
+    "text": "Kavşaklar (intersections) 3 hexin buluştuğu noktalardır; yerleşimler yalnızca kavşaklara kurulur. Yol kenarları (paths) 2 hexin ya da bir hex ile çerçevenin buluştuğu kenarlardır; her kenara yalnızca 1 yol kurulur. Bir yerleşimin/şehrin kaynak etkisi onu oluşturan bitişik 3 hexe uzanır.",
+    "oyun": "Catan"
+  }
+]

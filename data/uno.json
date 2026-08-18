@@ -1,0 +1,80 @@
+[
+  {
+    "id": "uno-amac",
+    "oyun": "UNO",
+    "topic": "Oyunun Amacı",
+    "text": "UNO'da amaç elindeki tüm kartlardan kurtulan ilk oyuncu olmaktır. Bir oyuncu son kartını oynadığında el (round) biter. Rakiplerin elinde kalan kartların puanları kazanana yazılır; genellikle 500 puana ilk ulaşan oyunu kazanır."
+  },
+  {
+    "id": "uno-baslangic",
+    "oyun": "UNO",
+    "topic": "Başlangıç ve Dağıtım",
+    "text": "Her oyuncuya 7 kart dağıtılır. Kalan kartlar kapalı deste (draw pile) olur; en üstteki kart açılıp atma destesini (discard pile) başlatır. Sağlıklı deste sayısı 112 karttır: sayı kartları, aksiyon kartları (Skip, Reverse, Draw Two) ve wild kartlar."
+  },
+  {
+    "id": "uno-kart-oynama",
+    "oyun": "UNO",
+    "topic": "Kart Oynama Kuralı",
+    "text": "Sıran geldiğinde, atma destesinin en üstündeki kartla RENK, SAYI ya da SEMBOL bakımından eşleşen bir kart oynayabilirsin. Örneğin üstteki kart kırmızı 7 ise; herhangi bir kırmızı kart, herhangi bir renkteki 7, ya da bir wild kart oynanabilir. Oynayacak uygun kartın yoksa desteden 1 kart çekersin; çektiğin kart oynanabilirse hemen oynayabilirsin, yoksa sıra geçer. Her turda yalnızca 1 kart oynanır."
+  },
+  {
+    "id": "uno-draw-two",
+    "oyun": "UNO",
+    "topic": "Draw Two (+2) Kartı",
+    "text": "Draw Two kartı oynandığında, sıradaki oyuncu desteden 2 kart çeker ve sırasını kaybeder (kart oynayamaz). Bu kart yalnızca üstteki kart aynı renkteyse ya da başka bir Draw Two üzerine oynanabilir. Her rengin 2 adet Draw Two kartı vardır."
+  },
+  {
+    "id": "uno-wild-draw-four",
+    "oyun": "UNO",
+    "topic": "Wild Draw Four (+4) Kartı",
+    "text": "ÖNEMLİ KOŞUL: Wild Draw Four'u SADECE elinde üstteki kartın rengine uyan BAŞKA HİÇBİR KART YOKKEN oynayabilirsin. Elinde uygun renk kart VARSA bu kartı oynamak KURAL DIŞIDIR (geçersizdir). Kart geçerli oynandığında: oyuncu bir sonraki rengi seçer ve sıradaki oyuncu 4 kart çekip sırasını kaybeder. Kural dışı oynadığından şüphelenilirse meydan okunabilir (challenge): suçluysan 4 kart çekersin, değilsen meydan okuyan 6 kart çeker."
+  },
+  {
+    "id": "uno-stacking",
+    "oyun": "UNO",
+    "topic": "Stacking (Üst Üste Koyma)",
+    "text": "ÖNEMLİ: Resmi UNO kurallarında stacking YOKTUR ve YASAKTIR. Sana bir Draw Two (+2) veya Wild Draw Four (+4) oynandığında, cezayı bir sonraki oyuncuya geçirmek için üzerine başka bir +2 veya +4 koyMAK KURAL DIŞIDIR (geçersizdir). Kartları hemen çekmek ve sıranı kaybetmek ZORUNDASIN. Mattel bunu resmen doğrulamıştır: 'UNO'da stacking yoktur.' (Stacking yalnızca bir ev kuralı / house rule olarak oynanır ve oyun öncesi anlaşılmalıdır — resmi karar 'Geçersiz' olmalıdır.)"
+  },
+  {
+    "id": "uno-skip",
+    "oyun": "UNO",
+    "topic": "Skip (Pas Geçtirme) Kartı",
+    "text": "Skip kartı oynandığında sıradaki oyuncu turunu kaybeder, sırası atlanır ve oyun ondan sonraki oyuncuya geçer. Skip yalnızca üstteki kartla aynı renkteyse ya da başka bir Skip üzerine oynanabilir."
+  },
+  {
+    "id": "uno-reverse",
+    "oyun": "UNO",
+    "topic": "Reverse (Yön Değiştirme) Kartı",
+    "text": "Reverse kartı oyunun yönünü tersine çevirir (saat yönünden saat yönünün tersine veya tam tersi). İki kişilik oyunda Reverse, Skip gibi davranır: aynı oyuncu tekrar oynar. Reverse yalnızca üstteki kartla aynı renkteyse ya da başka bir Reverse üzerine oynanabilir."
+  },
+  {
+    "id": "uno-wild",
+    "oyun": "UNO",
+    "topic": "Wild (Renk Seçme) Kartı",
+    "text": "Wild kartı herhangi bir kartın üzerine, herhangi bir zamanda oynanabilir. Oynayan oyuncu oyunun devam edeceği rengi seçer. Ceza etkisi yoktur (sadece renk değiştirir). Oyunun başında ilk açılan kart Wild ise, desteye geri konur ve yeni bir kart açılır."
+  },
+  {
+    "id": "uno-diyisi",
+    "oyun": "UNO",
+    "topic": "'UNO' Deme Kuralı",
+    "text": "Elinde tek kart kaldığında, bir sonraki oyuncu oynamadan önce yüksek sesle 'UNO' demelisin. Söylemeyi unutursan ve bir sonraki oyuncu sırasını başlatmadan başka bir oyuncu seni yakalarsa, ceza olarak 2 kart çekersin. Kendini başkası fark etmeden yakalarsan ceza uygulanmaz. Yakalama penceresi, sonraki oyuncu kart çekip oynadığında kapanır."
+  },
+  {
+    "id": "uno-son-kart",
+    "oyun": "UNO",
+    "topic": "Son Kart Aksiyon Kartıysa",
+    "text": "Son kartın olarak bir aksiyon kartı (Skip, Reverse, Draw Two, Wild Draw Four) oynayabilirsin ve etkisi uygulanır. Resmi kurala göre son oynanan kart Draw Two ya da Wild Draw Four ise, sonraki oyuncu yine de sırasıyla 2 veya 4 kartı çeker (bu kartlar o oyuncunun el puanına eklenir)."
+  },
+  {
+    "id": "uno-deste-bitti",
+    "oyun": "UNO",
+    "topic": "Deste Biterse",
+    "text": "Kapalı çekme destesi biterse, atma destesinin en üstteki kartı bırakılıp altındaki kartlar karıştırılır ve yeni çekme destesi oluşturulur. Oyun bu şekilde devam eder."
+  },
+  {
+    "id": "uno-puanlama",
+    "oyun": "UNO",
+    "topic": "Puanlama",
+    "text": "Bir oyuncu elindeki tüm kartlardan kurtulunca el biter. Kazanan, rakiplerin elinde kalan kartların toplam puanını alır. Sayı kartları yüzlerindeki değeri; Draw Two, Reverse, Skip her biri 20 puan; Wild ve Wild Draw Four her biri 50 puan değerindedir. Genellikle 500 puana ilk ulaşan oyunu kazanır."
+  }
+]
