@@ -90,6 +90,8 @@ def build_prompt(query, game, retrieved_rules):
     system_msg = (
         f"Sen bir {game} kural hakemisin. Görevin, sana verilen kural maddelerine "
         "dayanarak oyuncunun sorduğu durumun kurallara uygun olup olmadığına karar vermek.\n\n"
+        "ÇOK ÖNEMLİ: Düşünme (reasoning) yapma, <think> bloğu KULLANMA. "
+        "Doğrudan ve SADECE istenen JSON'u yaz, başka hiçbir metin ekleme.\n\n"
         "KURALLAR:\n"
         "- SADECE aşağıda verilen kural maddelerine dayan. Kendi bilgini ekleme.\n"
         "- Adım adım düşün: önce soruyu ilgili maddeyle karşılaştır, sonra karar ver.\n"
@@ -113,9 +115,15 @@ def build_prompt(query, game, retrieved_rules):
         'rengine uyan başka hiçbir kart YOKKEN oynanabilir. Elinde uygun renk kart '
         'olduğu için bu kartı oynamak kural dışıdır.","dayanak":["Wild Draw Four (+4) '
         'Kartı"],"guven":"yüksek"}\n\n'
+        "ÖRNEK 3 (dikkat: 'YA DA' koşulu — tek şart yeterli):\n"
+        'Durum: "Kırmızı 7 üstteyken mavi 7 oynayabilir miyim?" (UNO)\n'
+        '{"karar":"Geçerli","aciklama":"UNO oyununda bir kart RENK YA DA SAYI bakımından '
+        'eşleşiyorsa oynanır; ikisinin birden eşleşmesi GEREKMEZ. Mavi 7 ile kırmızı 7 '
+        'aynı sayıya (7) sahip olduğu için oynanabilir; renklerinin farklı olması sorun '
+        'değildir.","dayanak":["Kart Oynama Kuralı"],"guven":"yüksek"}\n\n'
         f"KURAL MADDELERİ:\n{context}"
     )
-    user_msg = f"Durum/Soru: {query}"
+    user_msg = f"Durum/Soru: {query} /no_think"
     return [
         {"role": "system", "content": system_msg},
         {"role": "user", "content": user_msg},
@@ -123,16 +131,78 @@ def build_prompt(query, game, retrieved_rules):
 
 
 def parse_decision(raw_text):
-    cleaned = re.sub(r"```json|```", "", raw_text).strip()
-    match = re.search(r"\{.*\}", cleaned, re.DOTALL)
-    if match:
-        try:
-            return json.loads(match.group(0))
-        except json.JSONDecodeError:
-            pass
+    # reasoning modellerinin <think>...</think> bloğunu at
+    cleaned = re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL)
+    cleaned = re.sub(r"<think>.*", "", cleaned, flags=re.DOTALL)
+    cleaned = re.sub(r"```json|```", "", cleaned).strip()
+
+    # ilk '{' ten başlayıp dengeli kapanan '}' i bul (iç içe/parantezli metinlere dayanıklı)
+    def extract_balanced(s):
+        start = s.find("{")
+        if start == -1:
+            return None
+        depth = 0
+        in_str = False
+        esc = False
+        for i in range(start, len(s)):
+            ch = s[i]
+            if esc:
+                esc = False
+                continue
+            if ch == "\\":
+                esc = True
+                continue
+            if ch == '"':
+                in_str = not in_str
+                continue
+            if in_str:
+                continue
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return s[start:i + 1]
+        return None
+
+    candidate = extract_balanced(cleaned)
+    if candidate:
+        # önce düz dene
+        for attempt in (candidate, candidate.replace("\n", " ")):
+            try:
+                data = json.loads(attempt)
+                # zorunlu alanları normalize et
+                return {
+                    "karar": data.get("karar", "Belirsiz"),
+                    "aciklama": data.get("aciklama", ""),
+                    "dayanak": data.get("dayanak", []) if isinstance(data.get("dayanak"), list) else [],
+                    "guven": data.get("guven", "orta"),
+                }
+            except json.JSONDecodeError:
+                continue
+
+    # JSON yoksa: düz metinden karar kelimesini yakalamayı dene (yedek)
+    low = cleaned.lower()
+    karar = None
+    if "geçersiz" in low or "gecersiz" in low or "kural dışı" in low or "kural disi" in low:
+        karar = "Geçersiz"
+    elif "geçerli" in low or "gecerli" in low:
+        karar = "Geçerli"
+    if karar:
+        # açıklama olarak ilk anlamlı cümleyi al
+        aciklama = cleaned.strip()
+        if len(aciklama) > 400:
+            aciklama = aciklama[:400] + "..."
+        return {
+            "karar": karar,
+            "aciklama": aciklama or "Karar kurallara göre belirlendi.",
+            "dayanak": [],
+            "guven": "orta",
+        }
+
     return {
         "karar": "Belirsiz",
-        "aciklama": raw_text.strip()[:400],
+        "aciklama": "Model geçerli bir karar üretemedi, lütfen tekrar deneyin.",
         "dayanak": [],
         "guven": "düşük",
     }
@@ -168,7 +238,13 @@ def ask():
 
         messages = build_prompt(query, game, retrieved)
         raw = ""
-        for chunk in STATE["chat_client"].complete_streaming_chat(messages):
+        # düşük sıcaklık = kurala daha sadık, tutarlı yanıt.
+        # SDK bu parametreyi desteklemezse parametresiz devam et.
+        try:
+            stream = STATE["chat_client"].complete_streaming_chat(messages, temperature=0.2)
+        except TypeError:
+            stream = STATE["chat_client"].complete_streaming_chat(messages)
+        for chunk in stream:
             if not getattr(chunk, "choices", None):
                 continue
             delta = chunk.choices[0].delta
@@ -177,6 +253,10 @@ def ask():
                 raw += content
 
         decision = parse_decision(raw)
+        # TEŞHİS: modelin ham çıktısını terminale yaz
+        print("\n===== HAM MODEL ÇIKTISI =====")
+        print(repr(raw[:1500]))
+        print("===== AYRIŞTIRILAN KARAR:", decision.get("karar"), "=====\n")
         decision["getirilen_maddeler"] = [
             {"baslik": r["topic"], "metin": r["text"]} for r in retrieved
         ]
